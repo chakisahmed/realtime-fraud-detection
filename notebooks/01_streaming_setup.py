@@ -8,6 +8,16 @@
 
 # COMMAND ----------
 
+import sys
+import os
+
+# Ensure the root project directory is in sys.path to allow importing from src
+# In Databricks Repos, the working directory is the repo root, but sometimes (e.g. in notebooks) it might be different.
+# This ensures we can import src.
+project_root = os.path.abspath(os.path.join(os.getcwd(), ".."))
+if project_root not in sys.path:
+    sys.path.append(project_root)
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, lit, expr, rand
 from src.config import EVENT_SCHEMA, CHECKPOINT_DIR
@@ -17,7 +27,6 @@ from src.streaming.sessionizer import (
     OUTPUT_SCHEMA,
 )
 from src.features.aggregations import get_tumbling_window
-import os
 
 # COMMAND ----------
 
