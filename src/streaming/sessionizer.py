@@ -1,14 +1,12 @@
-from pyspark.sql.functions import pandas_udf, GroupedData
 from pyspark.sql.types import (
     StructType,
     StructField,
     StringType,
     LongType,
-    IntegerType,
     TimestampType,
 )
 import pandas as pd
-from typing import Iterator
+from src.config import EVENT_SCHEMA
 
 # Note: In pure Spark Structured Streaming Python, arbitrary stateful processing is often done
 # via applyInPandasWithState (Spark 3.1+) which is more pythonic and performant than flatMapGroupsWithState.
@@ -69,7 +67,4 @@ SESSION_STATE_SCHEMA = StructType(
 
 # Output Schema (Input Schema + session_id)
 # We assume the input dataframe has the schema defined in config, plus we append session_id
-# Ideally we import EVENT_SCHEMA and append.
-from src.config import EVENT_SCHEMA
-
 OUTPUT_SCHEMA = EVENT_SCHEMA.add("session_id", StringType())
